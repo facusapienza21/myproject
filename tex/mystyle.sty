@@ -16,10 +16,36 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%  Page setup  %%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \setlength{\oddsidemargin}{0in}
 \setlength{\textwidth}{6.5in}
 \setlength{\topmargin}{-0.5in}
 \setlength{\textheight}{9in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%  Parragraph  %%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set spacing between bullet points
+\setlist[itemize]{noitemsep, topsep=-\parskip}
+
+% % Paragraph Draft
+\usepackage{xparse}
+\ExplSyntaxOn
+\NewDocumentEnvironment{pdraft}{+b}
+ {
+   % Split the body by \\ (double backslash)
+   \seq_set_split:Nnn \l_tmpa_seq { \\ } { #1 }
+   % Print the first element in bold
+   \seq_pop_left:NN \l_tmpa_seq \l_tmpa_tl
+   \noindent\textbf{\l_tmpa_tl}\par
+   % Now print the remaining ones as \item
+   \begin{itemize}
+     \seq_map_inline:Nn \l_tmpa_seq
+       { \tl_if_blank:nF { ##1 } { \item ##1 } }
+   \end{itemize}
+ }{}
+\ExplSyntaxOff
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%   Colors   %%%%%%%%%%%%
