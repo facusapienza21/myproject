@@ -11,3 +11,10 @@
 \renewcommand\Authfont{\normalshape}
 % Affiliation font
 \renewcommand\Affilfont{\itshape\small}
+
+% Workaround for a bug in the LaTeX 2026-06-01 kernel (fixed in 2026-11-01):
+% the affiliation superscripts are the first math-font setup in the document,
+% and after the title LaTeX restores an empty size, giving the warnings
+% "Font shape `OT1/cmr/m/n' in size <> not available". Setting up math fonts
+% at \begin{document} avoids it, and is harmless with other kernels.
+\AtBeginDocument{\check@mathfonts}
