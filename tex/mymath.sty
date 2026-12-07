@@ -1,34 +1,60 @@
 \ProvidesPackage{mymath}
-% Math style latex setup 
+% Math style latex setup
 
 \usepackage{amsmath, amssymb, amsthm}
 % \usepackage{bm}% bold math
 
-% Theorem environmnets 
+% Smart cross-references: \cref{sec:methods} -> "Section 2", \cref{app:appendix} -> "Appendix A"
+% Must be loaded after hyperref and amsthm, and before \newtheorem (so theorems
+% sharing a counter get the right name, e.g. "Proposition 2" and not "Theorem 2")
+\usepackage[capitalise, noabbrev]{cleveref}
+
+% Theorem environmnets
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{example}[theorem]{Example}
 \newtheorem*{example*}{Example}
 
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{plain}
+
+% With recent LaTeX kernels cleveref (2018) no longer detects theorems that share
+% the theorem counter, nor sections after \appendix. Tell it explicitly:
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\AddToHook{cmd/appendix/after}{\crefalias{section}{appendix}}
+
 % General Math
-\DeclareMathOperator{\R}{\mathbb{R}}   % Real numbers
-\DeclareMathOperator{\N}{\mathbb{N}}   % Natural numbers
-\DeclareMathOperator{\Z}{\mathbb{Z}}   % Integers
-\DeclareMathOperator{\I}{\mathbb{I}}   % Identity
+\newcommand{\R}{\mathbb{R}}   % Real numbers
+\newcommand{\N}{\mathbb{N}}   % Natural numbers
+\newcommand{\Z}{\mathbb{Z}}   % Integers
+\newcommand{\I}{\mathbb{I}}   % Identity
 
-% Optimization 
-\newcommand{\argmin}[1]{\underset{#1}{\text{argmin}}}  % Arg minimum 
-\newcommand{\argmax}[1]{\underset{#1}{\text{argmax}}}  % Arg maximum
+% Optimization (usage: \argmin_{x} f(x))
+\DeclareMathOperator*{\argmin}{arg\,min}  % Arg minimum
+\DeclareMathOperator*{\argmax}{arg\,max}  % Arg maximum
 
-% Probability and integrals 
+% Probability and integrals
 \newcommand{\Prob}[1]{\operatorname{\mathbb P} \bigg ( #1 \bigg )}    % Probability
-\newcommand{\E}[1]{\operatorname{\mathbb E} \left [ #1 \right ]}      % Expectation 
-\newcommand{\V}[1]{\operatorname{\mathbb Var} \left [ #1 \right ]}    % Variance
-\newcommand{\indep}{\perp \!\!\!\perp}                                % Independence    
+\newcommand{\E}[1]{\operatorname{\mathbb E} \left [ #1 \right ]}      % Expectation
+\newcommand{\V}[1]{\operatorname{Var} \left [ #1 \right ]}            % Variance
+\newcommand{\indep}{\perp \!\!\!\perp}                                % Independence
 
-% Integrals 
-\newcommand{\Int}[1]{\operatorname{\int}_{#1} }                       % Integral 
+% Integrals
+\newcommand{\Int}[1]{\operatorname{\int}_{#1} }                       % Integral
 \DeclareMathOperator{\inttime}{\int_{t_0}^{t_1}}                        % Int_t0^t1
 
-\newcommand{\norm}[2]{\| #1 \|_{#2} }      % Norm 
+\newcommand{\norm}[2]{\| #1 \|_{#2} }      % Norm
 

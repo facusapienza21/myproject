@@ -26,14 +26,45 @@
 \begin{document}
 \maketitle
 
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
 \hfill \break
 \thanks
 \newpage
 
 \section{Introduction}
-\input{sections/how2}
+\label{sec:introduction}
+\input{sections/introduction}
+% \input{sections/how2}
+
+\section{Methods}
+\label{sec:methods}
+\input{sections/methods}
+
+\section{Perspectives}
+\label{sec:perspectives}
+\input{sections/perspectives}
+
+\section{Conclusions}
+\label{sec:conclusions}
+\input{sections/conclusions}
+
+\section*{Code and data availability}
+\input{sections/code_availability}
+
+\section*{Acknowledgments}
+\input{sections/acknowledgments}
 
 \newpage
 \printbibliography[heading=bibintoc, title={References}]
+
+\newpage
+\appendix
+
+\section{Appendix}
+\label{app:appendix}
+\input{appendices/appendix}
 
 \end{document}

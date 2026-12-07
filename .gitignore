@@ -38,6 +38,12 @@ Untitled*.ipynb
 *.bbl
 *.blg
 *.log
+*.out
+*.toc
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
 __pycache__
 .pytest_cache
 .ipynb_checkpoints
