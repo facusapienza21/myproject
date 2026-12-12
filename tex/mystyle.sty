@@ -63,6 +63,7 @@
             urlcolor=blue,
             linkcolor=darkorange,
             citecolor=darkviolet,
+            hyperfootnotes=false, % the custom \maketitle footnote has no link target
             ]
     {hyperref}
 
@@ -72,6 +73,7 @@
 \usepackage{xurl}
 \usepackage[
             backend=biber,
+            natbib=true,      % provides \citet, \citep, \citealt with optional arguments
             style=authoryear-comp, 
             sorting=nyt,
             autocite=superscript,
@@ -84,9 +86,9 @@
             isbn=false,
             eprint=false,
             maxnames=1, 
-            maxcitenames=1,
+            maxcitenames=2,
             maxbibnames=90,
-            sortcites=true,
+            sortcites=false,
             uniquelist=false, 
             ]
     {biblatex}
@@ -96,8 +98,8 @@
 \setcounter{biburlucpenalty}{100}   % allow breaks at uppercase letters
 \setcounter{biburllcpenalty}{100}   % allow breaks at lowercase letters
 
-% Redefinde cite command to be based on autocite with superscript
-\renewcommand{\cite}[1]{\parencite{#1}}
+% \cite gives a parenthetical citation, like \citep (optional arguments work too)
+\let\cite\parencite
 
 % Define how to print a publication in the body of the text
 \newcommand{\printpublication}[1]{\AtNextCite{\defcounter{maxnames}{99}}\fullcite{#1}}
@@ -130,3 +132,51 @@
     \end{minipage}
 }
 \captionsetup{format=custom}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%   Title   %%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newlength\aftertitskip     \newlength\beforetitskip
+\newlength\interauthorskip  \newlength\aftermaketitskip
+
+%% Changeable parameters.
+\setlength\aftertitskip{0.1in}% plus 0.2in minus 0.2in}
+\setlength\beforetitskip{0.05in}% plus 0.08in minus 0.08in}
+\setlength\interauthorskip{0.05in}% plus 0.1in minus 0.1in}
+\setlength\aftermaketitskip{0.3in}% plus 0.1in minus 0.1in}
+
+\def\maketitle{\par
+ \begingroup
+   \def\thefootnote{\fnsymbol{footnote}}
+   \def\@makefnmark{\hbox{$^{\@thefnmark}$}}
+   \@maketitle \@thanks
+ \endgroup
+\setcounter{footnote}{0}
+ \let\maketitle\relax \let\@maketitle\relax
+ \gdef\@thanks{}\gdef\@author{}\gdef\@title{}\let\thanks\relax}
+
+\def\@startauthor{\noindent \normalsize\bf}
+\def\@endauthor{}
+\def\@starteditor{\noindent \small {\bf Editor:~}}
+\def\@endeditor{\normalsize}
+\def\@maketitle{\vbox{\hsize\textwidth
+ \linewidth\hsize \vskip \beforetitskip
+ {\begin{center} \LARGE\bf \@title \par \end{center}} \vskip \aftertitskip
+ {\def\and{\unskip\enspace{\rm and}\enspace}%
+  % \def\affil{\hspace*{0pt}\hfill\small\it}%
+  \def\affil{\footnotesize\it}%
+  \def\email{\hfill\footnotesize\tt}%
+  \def\name{\normalsize\bf}%
+  \def\AND{\@endauthor\rm\hss \vskip \interauthorskip \@startauthor}
+  \@startauthor \@author \@endauthor}
+}}
+
+% Abstract: full width and flush left, to match the author block above
+\renewenvironment{abstract}
+  {\par\vskip\aftermaketitskip
+   \noindent{\large\bfseries Abstract}\par\vskip 0.4em
+   \noindent\small\ignorespaces}       % smaller font than the body text
+  {\par\vskip 0.8em
+   \noindent\rule{\textwidth}{0.4pt}\par % thin rule closing the abstract
+   \vskip 0.15in}

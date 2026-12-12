@@ -1,19 +1,17 @@
 \ProvidesPackage{contributors}
-\usepackage{authblk}
 
-\author[1]{Facundo Sapienza\thanks{Corresponding author: \texttt{sapienza@stanford.edu}}}
-\author[2]{Ozzy Osbourne}
-
-\affil[1]{Department of Geophysics, Stanford University, Stanford (USA)}
-\affil[2]{Black Sabbath, Birmingham (UK)}
-
-% Author font
-\renewcommand\Authfont{\normalshape}
-% Affiliation font
-\renewcommand\Affilfont{\itshape\small}
+% Authors, in the format of the \maketitle defined in mystyle.sty:
+% \name for the author, \affil for each affiliation, \AND between authors.
+\author{%
+    \name Facundo Sapienza\thanks{Corresponding author: \texttt{sapienza@stanford.edu}} \\
+    \affil Department of Geophysics, Stanford University, Stanford (USA)
+    \AND
+    \name Ozzy Osbourne \\
+    \affil Black Sabbath, Birmingham (UK)
+}
 
 % Workaround for a bug in the LaTeX 2026-06-01 kernel (fixed in 2026-11-01):
-% the affiliation superscripts are the first math-font setup in the document,
+% the footnote mark in the title is the first math-font setup in the document,
 % and after the title LaTeX restores an empty size, giving the warnings
 % "Font shape `OT1/cmr/m/n' in size <> not available". Setting up math fonts
 % at \begin{document} avoids it, and is harmless with other kernels.
